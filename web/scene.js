@@ -141,67 +141,114 @@ for (let i = 0; i < 340; i++) {
 ferns.castShadow = true;
 scene.add(ferns);
 
-// ----- the perched songbird (original design, European-robin-like colour scheme) -----
+// ----- the perched songbird: smooth under-body + thousands of individual instanced feathers (original design, robin-like colours) -----
 function featherMat(color, rough = 0.85) { return new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0 }); }
 const bird = new THREE.Group();
-{
-  // body from a lathe profile
-  const pts = [[0, -0.62], [0.22, -0.52], [0.42, -0.3], [0.52, 0.0], [0.5, 0.28], [0.38, 0.5], [0.22, 0.62], [0, 0.66]].map(([r, y]) => new THREE.Vector2(r, y));
-  const bodyGeo = new THREE.LatheGeometry(pts, 40);
-  const pos = bodyGeo.attributes.position, col = new Float32Array(pos.count * 3);
-  const brown = new THREE.Color(0x6b4a32), cream = new THREE.Color(0xe9d9bd), orange = new THREE.Color(0xd8682a), tmp = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i), z = pos.getZ(i);
-    const front = THREE.MathUtils.smoothstep(z, -0.05, 0.28);
-    tmp.copy(brown).lerp(orange, front * THREE.MathUtils.smoothstep(y, -0.28, 0.2) * (y < 0.5 ? 1 : 0.2));
-    tmp.lerp(cream, front * THREE.MathUtils.smoothstep(-y, 0.25, 0.5));
-    tmp.offsetHSL((Math.random() - 0.5) * 0.01, 0, (Math.random() - 0.5) * 0.045);
-    col.set([tmp.r, tmp.g, tmp.b], i * 3);
+const torso = new THREE.Group(); torso.rotation.x = -0.62; bird.add(torso);
+const hex = (h) => new THREE.Color(h);
+const cBack = [hex(0x74553a), hex(0x5f4430), hex(0x866444)], cOr = [hex(0xd8601c), hex(0xe27a2c), hex(0xc94f17)], cCream = [hex(0xece0c8), hex(0xe2d3b4)], cFlank = [hex(0x9a8b72), hex(0x8a7a62)];
+const pick = (arr) => arr[(rnd() * arr.length) | 0];
+const feathGeo = new THREE.SphereGeometry(1, 8, 6);
+const feathMat = new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0 });
+const _m = new THREE.Matrix4(), _X = new THREE.Vector3(), _Y = new THREE.Vector3(), _Z = new THREE.Vector3(), _P = new THREE.Vector3(), _S = new THREE.Vector3(), _c = new THREE.Color();
+function plumage(count, radii, tmax, fw, fl, colorFn, parent, shadow = true) {
+  const im = new THREE.InstancedMesh(feathGeo, feathMat, count);
+  for (let i = 0; i < count; i++) {
+    const t = -1 + (tmax + 1) * Math.pow(rnd(), 0.9), ph = rnd() * Math.PI * 2, sq = Math.sqrt(1 - t * t);
+    const p = _P.set(radii.x * sq * Math.cos(ph), radii.y * sq * Math.sin(ph), radii.z * t);
+    const n = new THREE.Vector3(p.x / (radii.x * radii.x), p.y / (radii.y * radii.y), p.z / (radii.z * radii.z)).normalize();
+    const dp = new THREE.Vector3(-radii.x * (t / Math.max(sq, 0.05)) * Math.cos(ph), -radii.y * (t / Math.max(sq, 0.05)) * Math.sin(ph), radii.z);
+    _Z.copy(dp).multiplyScalar(-1).normalize()  .addScaledVector(n, 0.14).normalize();   // toward the tail, tip lifted like shingles
+    _Y.copy(n).addScaledVector(_Z, -n.dot(_Z)).normalize();
+    _X.crossVectors(_Y, _Z).normalize();
+    _m.makeBasis(_X, _Y, _Z); _m.scale(_S.set(fw * (0.8 + rnd() * 0.5), fw * 0.22, fl * (0.8 + rnd() * 0.45)));
+    _m.setPosition(p.clone().addScaledVector(n, 0.003 + rnd() * 0.006));
+    im.setMatrixAt(i, _m);
+    colorFn(p, radii, t, _c); _c.offsetHSL((rnd() - 0.5) * 0.015, (rnd() - 0.5) * 0.05, (rnd() - 0.5) * 0.06); im.setColorAt(i, _c);
   }
-  bodyGeo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  const body = new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }));
-  body.scale.set(0.72, 0.8, 1.0); body.rotation.x = Math.PI / 2 - 0.55; body.castShadow = true;
-  bird.add(body);
-  // head
-  const head = new THREE.Group();
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 24), new THREE.MeshStandardMaterial({ vertexColors: false, color: 0xcf5f26, roughness: 0.88 }));
-  skull.scale.set(0.82, 0.8, 0.9); skull.castShadow = true;
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.365, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.46), featherMat(0x6a4a33));
-  cap.rotation.x = -0.3;
-  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.28, 12), featherMat(0x2a2420, 0.4));
-  beak.rotation.x = Math.PI / 2; beak.position.set(0, -0.03, 0.43);
-  const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0x0b0a09, roughness: 0.08, clearcoat: 1 }));
-  const eyeR = eyeL.clone(); eyeL.position.set(-0.25, 0.07, 0.22); eyeR.position.set(0.25, 0.07, 0.22);
-  const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  for (const ex of [eyeL, eyeR]) { const g = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 6), glintMat); g.position.set(ex.position.x > 0 ? 0.012 : -0.012, 0.02, 0.045); ex.add(g); }
-  head.add(skull, cap, beak, eyeL, eyeR); head.position.set(0, 0.6, 0.3);
-  bird.userData.head = head; bird.add(head);
-  // wing (folded) as layered feather planks
-  const wingGroup = (side) => {
-    const g = new THREE.Group();
-    for (let i = 0; i < 9; i++) {
-      const f = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.015, 0.9 - i * 0.04), featherMat(i % 2 ? 0x5a3f2b : 0x6d4b33, 0.9));
-      f.position.set(side * (0.05 + i * 0.045), 0.18 - i * 0.012, -0.28 - i * 0.02); f.rotation.set(0.12, side * (0.04 + i * 0.012), side * 0.12);
-      f.castShadow = true; g.add(f);
-    }
-    g.position.set(side * 0.34, 0.08, 0.0); return g;
-  };
-  bird.add(wingGroup(1), wingGroup(-1));
-  // tail fan
-  const tail = new THREE.Group();
-  for (let i = -3; i <= 3; i++) {
-    const f = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.014, 0.88), featherMat(0x4e3826, 0.9));
-    f.position.set(i * 0.045, 0, -0.44); f.rotation.y = i * 0.06; f.castShadow = true; tail.add(f);
-  }
-  tail.position.set(0, -0.28, -0.55); tail.rotation.x = 0.55; bird.add(tail);
-  // legs
-  const legMat = featherMat(0x3a2e2a, 0.5);
-  for (const s of [-1, 1]) {
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.38, 6), legMat); leg.position.set(s * 0.12, -0.68, 0.06);
-    const toes = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.014, 0.05), legMat); toes.position.set(0, -0.2, 0.05); leg.add(toes); bird.add(leg);
+  im.castShadow = shadow; parent.add(im); return im;
+}
+// body base (hidden mostly by feathers, avoids see-through gaps)
+const BR = new THREE.Vector3(0.5, 0.52, 0.72);
+const base = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), new THREE.MeshStandardMaterial({ color: 0x8a5f3a, roughness: 0.95 }));
+base.scale.copy(BR).multiplyScalar(0.97); base.castShadow = true; torso.add(base);
+plumage(9000, BR, 0.96, 0.03, 0.065, (p, r, t, c) => {
+  const ny = p.y / r.y, noise = Math.sin(p.x * 17 + p.z * 11) * 0.25 + (rnd() - 0.5) * 0.35;
+  if (ny > 0.28 + noise * 0.35) c.copy(pick(cBack));
+  else if (t > -0.25 && ny > -0.5 + noise * 0.3 && Math.abs(p.x / r.x) < 0.98) { c.copy(pick(cOr)); if (t < 0.15) c.lerp(pick(cFlank), 0.35 + (0.15 - t)); }
+  else if (ny <= -0.5 + noise * 0.2) { c.copy(pick(cCream)); if (t > 0.35) c.lerp(cOr[1], 0.25); }
+  else c.copy(pick(cFlank));
+}, torso);
+// head
+const head = new THREE.Group(); head.position.set(0, 0.2, 0.66); head.rotation.x = 0.5; torso.add(head);
+const HR = new THREE.Vector3(0.3, 0.29, 0.31);
+const skull = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), new THREE.MeshStandardMaterial({ color: 0xa6592a, roughness: 0.95 }));
+skull.scale.copy(HR).multiplyScalar(0.96); skull.castShadow = true; head.add(skull);
+plumage(3200, HR, 0.9, 0.022, 0.046, (p, r, t, c) => {
+  const ny = p.y / r.y;
+  if (ny > 0.42 || t < -0.35) c.copy(pick(cBack));            // crown + nape
+  else if (ny < -0.6 && t < 0.2) c.copy(pick(cCream));
+  else c.copy(pick(cOr));                                       // face + throat
+}, head);
+const beakMat = new THREE.MeshStandardMaterial({ color: 0x2c231d, roughness: 0.35 });
+const up = new THREE.Mesh(new THREE.ConeGeometry(0.058, 0.22, 14), beakMat); up.rotation.x = Math.PI / 2; up.position.set(0, 0.0, 0.38); up.scale.set(1, 1, 0.8);
+const lo = new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.17, 12), beakMat); lo.rotation.x = Math.PI / 2 + 0.07; lo.position.set(0, -0.045, 0.35); lo.scale.set(1, 1, 0.7);
+head.add(up, lo);
+const eyeMat = new THREE.MeshPhysicalMaterial({ color: 0x050403, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 });
+const eyes = [];
+for (const sd of [-1, 1]) {
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.062, 20, 16), eyeMat); eye.position.set(sd * 0.25, 0.07, 0.14); head.add(eye); eyes.push(eye);
+  const gl = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })); gl.position.set(sd * 0.018, 0.022, 0.034); eye.add(gl);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.009, 8, 24), feathMat.clone()); ring.material.color.set(0x3a2a1c); ring.position.copy(eye.position).add(new THREE.Vector3(sd * -0.02, 0, 0)); ring.rotation.y = Math.PI / 2; head.add(ring);
+}
+bird.userData.head = head; bird.userData.eyes = eyes;
+// wings: 12 layered primary/secondary feathers each side, tapered leaf shape, plus coverts
+function leafGeo(L, w) {
+  const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.quadraticCurveTo(w, L * 0.35, w * 0.55, L * 0.9); sh.quadraticCurveTo(0, L * 1.06, -w * 0.55, L * 0.9); sh.quadraticCurveTo(-w, L * 0.35, 0, 0);
+  const g = new THREE.ShapeGeometry(sh, 8); const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, x * x * 2.4 - y * y * 0.05); }
+  g.computeVertexNormals(); return g;
+}
+const wingMats = [0x5d422d, 0x6a4a33, 0x52392a].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, side: THREE.DoubleSide }));
+for (const sd of [-1, 1]) {
+  for (let i = 0; i < 12; i++) {
+    const L = 0.46 + i * 0.03, g = new THREE.Mesh(leafGeo(L, 0.085), wingMats[i % 3]);
+    const dir = new THREE.Vector3(sd * (0.015 + i * 0.006), -0.1 - i * 0.012, -1).normalize();
+    const N0 = new THREE.Vector3(sd, 0.18, 0); const Z = N0.clone().addScaledVector(dir, -N0.dot(dir)).normalize(); const X = new THREE.Vector3().crossVectors(dir, Z).normalize();
+    g.matrixAutoUpdate = false; g.matrix.makeBasis(X, dir, Z); g.matrix.setPosition(sd * (0.495 + i * 0.004), 0.22 - i * 0.016, 0.26 - i * 0.02);
+    g.castShadow = true; torso.add(g);
   }
 }
-bird.scale.setScalar(0.78); bird.position.set(3.0, 2.55, 4.2); bird.rotation.y = -0.9; // faces camera-left
+const covert = (p, r, t, c) => c.copy(Math.random() < 0.7 ? pick(cBack) : cFlank[0]);
+for (const sd of [-1, 1]) {
+  const grp = new THREE.Group(); grp.position.set(sd * 0.5, 0.1, 0.02); torso.add(grp);
+  const im = new THREE.InstancedMesh(feathGeo, feathMat, 170);
+  for (let i = 0; i < 170; i++) {
+    const u = rnd(), v = rnd(); const pos = new THREE.Vector3(sd * 0.0 + (rnd() - 0.5) * 0.04, 0.16 - v * 0.25, 0.3 - u * 0.62);
+    _Z.set(sd * 0.02, -0.15, -1).normalize(); _Y.set(sd, 0.3, 0).normalize(); _X.crossVectors(_Y, _Z).normalize(); _Y.crossVectors(_Z, _X).normalize();
+    _m.makeBasis(_X, _Y, _Z); _m.scale(_S.set(0.03, 0.01, 0.075 + u * 0.03)); _m.setPosition(pos); im.setMatrixAt(i, _m);
+    covert(pos, 0, 0, _c); _c.offsetHSL(0, 0, (rnd() - 0.5) * 0.08); im.setColorAt(i, _c);
+  }
+  im.castShadow = true; grp.add(im);
+}
+// tail: fan of tapered feathers
+for (let i = -4; i <= 4; i++) {
+  const g = new THREE.Mesh(leafGeo(0.62, 0.07), wingMats[(i + 4) % 3]); const a = i * 0.075;
+  const dir = new THREE.Vector3(Math.sin(a), -0.2, -Math.cos(a)).normalize(); const N0 = new THREE.Vector3(0, 1, 0);
+  const Z = N0.clone().addScaledVector(dir, -N0.dot(dir)).normalize(); const X = new THREE.Vector3().crossVectors(dir, Z).normalize();
+  g.matrixAutoUpdate = false; g.matrix.makeBasis(X, dir, Z); g.matrix.setPosition(i * 0.022, -0.1 + Math.abs(i) * 0.002, -0.6);
+  g.castShadow = true; torso.add(g);
+}
+// legs and toes gripping the branch
+const legMat = new THREE.MeshStandardMaterial({ color: 0x5a4636, roughness: 0.6 });
+for (const sd of [-1, 1]) {
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 0.28, 8), legMat); leg.position.set(sd * 0.13, -0.56, 0.02); bird.add(leg);
+  for (const [dx, dz, ln] of [[0, 0.12, 0.17], [-0.05, 0.1, 0.14], [0.05, 0.1, 0.14], [0, -0.09, 0.11]]) {
+    const toe = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.009, ln, 6), legMat); toe.rotation.x = Math.PI / 2; toe.rotation.z = dx * 1.2; toe.position.set(sd * 0.13 + dx * 0.4, -0.695, 0.02 + dz * 0.5); bird.add(toe);
+  }
+}
+bird.userData.torso = torso;
+bird.scale.setScalar(0.85); bird.position.set(2.3, 2.66, 4.2); bird.rotation.y = -0.55; // faces camera-left
 scene.add(bird);
 // branch
 const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 9, 10), new THREE.MeshStandardMaterial({ map: barkTex, color: 0xd6b894, roughness: 0.95 }));
@@ -246,9 +293,11 @@ function frame() {
   const t = reduce ? 0 : clock.getElapsedTime();
   camera.position.x += ((mx * 1.6) - camera.position.x) * 0.04;
   camera.position.y += ((1.6 - my * 0.8 - Math.min(scrollY, 1200) * 0.0012) - camera.position.y) * 0.04;
-  camera.lookAt(0.6, 1.4, 0);
-  const hd = bird.userData.head; hd.rotation.y = Math.sin(t * 0.7) * 0.35 + Math.max(0, Math.sin(t * 0.23)) * 0.4; hd.rotation.x = Math.sin(t * 1.3) * 0.05;
-  bird.position.y = 2.55 + Math.sin(t * 2.2) * 0.005; bird.scale.y = 0.78 + Math.sin(t * 2.2) * 0.007;
+  camera.lookAt(0.6, 1.95, 0)
+  if (location.search.includes('debugbird')) { const ang = parseFloat((location.search.match(/ang=([-0-9.]+)/) || [0, 0])[1]); camera.position.set(bird.position.x + Math.sin(ang) * 2.6, bird.position.y + 0.25, bird.position.z + Math.cos(ang) * 2.6); camera.lookAt(bird.position.x, bird.position.y + 0.1, bird.position.z); };
+  const tr = bird.userData.torso; tr.scale.set(1 + Math.sin(t * 2.2) * 0.008, 1 + Math.sin(t * 2.2) * 0.012, 1); const bl = (t % 4.2) > 4.05 ? 0.1 : 1; for (const e of bird.userData.eyes) e.scale.y = bl;
+  const hd = bird.userData.head; hd.rotation.y = Math.sin(t * 0.7) * 0.35 + Math.max(0, Math.sin(t * 0.23)) * 0.4; hd.rotation.x = 0.5 + Math.sin(t * 1.3) * 0.04;
+  bird.position.y = 2.66 + Math.sin(t * 2.2) * 0.004; 
   for (const f of flock) {
     const u = f.userData, a = t * 0.07 * u.sp + u.o;
     f.position.set(Math.cos(a) * u.r, u.y + Math.sin(a * 2.3) * 0.8, -6 + Math.sin(a) * u.r * 0.55);
