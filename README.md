@@ -15,7 +15,7 @@ BirdNET 2.4 detection against Perch 2.0 and scores their agreement.
 
 ## Honest benchmark (what we measured)
 Real, human-annotated soundscapes from [BirdSet](https://huggingface.co/datasets/DBD-research-group/BirdSet):
-POW (Powdermill, CC0) and HSN (Hawaii/Sierra Nevada subset, CC BY 4.0). 1,500 random 5 s test segments per site.
+POW (Powdermill, CC0) and HSN (High Sierra Nevada, CC BY 4.0). 1,500 random 5 s test segments per site.
 **Train on one site, test on the other** (no target-site labels). Metric: false detections kept when 80% of true detections are kept.
 
 | Test site | Raw BirdNET confidence | Per-species thresholds (other site) | AcousticGhost (BirdNET+Perch) | False detections removed vs raw (95% CI, bootstrap over recordings) |

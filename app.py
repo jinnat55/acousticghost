@@ -5,6 +5,15 @@ from pathlib import Path
 
 import gradio as gr
 import numpy as np
+
+try:  # Hugging Face ZeroGPU Spaces need one @spaces.GPU function; ours never requests a GPU (all work is CPU).
+    import spaces
+
+    @spaces.GPU(duration=1)
+    def _zerogpu_noop():
+        return None
+except Exception:  # running locally
+    pass
 import pandas as pd
 
 ROOT = Path(__file__).parent
