@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AcousticGhost — audit bird-sound detections with two models</title>
+<meta name="description" content="Cross-check BirdNET detections with Perch, then keep, quarantine or rescue each one — with a reason.">
+<style>
+:root{--ink:#13241a;--leaf:#2f6b3a;--sun:#e8a33d;--red:#b4432b;--mist:rgba(246,250,243,.86)}
+*{box-sizing:border-box}html,body{margin:0;background:#0e1a12;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#ag-scene{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{min-height:56vh;padding:9vh 0 3vh;color:#fff;text-shadow:0 2px 24px rgba(8,20,12,.55);background:radial-gradient(ellipse 60% 90% at 18% 45%,rgba(6,18,10,.62),transparent 70%)}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;color:#ffd990;font-weight:600}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;margin:.3em 0;font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:1.18rem;max-width:36ch;line-height:1.5;margin:0 0 18px}
+.cta{display:inline-block;background:linear-gradient(180deg,#2f7a41,#255e33);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;box-shadow:0 6px 18px rgba(37,94,51,.45);margin-right:8px;text-shadow:none}
+.cta.alt{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);box-shadow:none}
+a:focus-visible,button:focus-visible,audio:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.glass{background:var(--mist);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.55);border-radius:20px;box-shadow:0 18px 50px rgba(10,28,16,.28);padding:22px;margin:0 0 22px}
+.banner{background:#fff3d6;border:1px solid #efd28f;border-radius:12px;padding:12px 16px;font-size:.93rem;margin-bottom:16px}
+h2{font-family:Fraunces,Georgia,serif;margin:0 0 10px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tab{border:1px solid #cdd9c8;background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:.95rem;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+audio{width:100%;margin:6px 0 10px}img.spec{width:100%;border-radius:12px;display:block;background:#0e1a12}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 6px}
+.stat{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid #dfe8da}.stat b{display:block;font:800 1.9rem Fraunces,Georgia,serif}.stat span{font-size:.82rem;color:#4b5e50}
+.stat.k b{color:var(--leaf)}.stat.q b{color:var(--red)}
+.card{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:12px 16px;margin:8px 0;border:1px solid #e3ebdf;border-left:6px solid var(--leaf)}
+.card.q{border-left-color:var(--red);background:#fff8f5}
+.t{font:600 .92rem Consolas,Menlo,"Courier New",monospace;color:#4b5e50}.n{font-weight:700;font-size:1.05rem}.n i{font-weight:400;color:#5c6f62}
+.r{font-size:.86rem;color:#3d5043;margin-top:2px}
+.badge{font-weight:800;font-size:.76rem;letter-spacing:.08em;padding:5px 11px;border-radius:999px;background:#e5f2e3;color:#1f5a2c}.q .badge{background:#fbe3dc;color:#8e2f1a}
+.bars{display:flex;gap:6px;margin-top:6px;font-size:.74rem;color:#4b5e50}.bar{flex:1}.bar div{height:6px;border-radius:4px;background:#dfe8da;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0}th,td{padding:10px 8px;border-bottom:1px solid #d4dfce;text-align:left}th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:#4b5e50}td.hl{font-weight:800;color:var(--leaf)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how div{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid #dfe8da}.how b{font:800 1.4rem Fraunces,Georgia,serif;color:var(--leaf)}
+.small{font-size:.86rem;color:#3d5043}footer{color:#e9f1e4;font-size:.85rem;padding:6px 2px 44px;text-shadow:0 1px 10px rgba(0,0,0,.6)}footer a{color:#ffd990}
+@media (max-width:760px){.stats,.how{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}.card{grid-template-columns:1fr}.hero{padding-top:6vh}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<section class="hero" aria-labelledby="t"><div class="eyebrow">Passive acoustic monitoring · detection audit</div>
+<h1 id="t">AcousticGhost</h1>
+<p>Two ears hear better than one. We cross-check every bird detection with a second model, then keep, quarantine or rescue it — and tell you why.</p>
+<a class="cta" href="#demo">See the audit</a><a class="cta alt" href="https://github.com/jinnat55/acousticghost">Code on GitHub</a></section>
+
+<section class="glass" id="demo" aria-labelledby="dh"><h2 id="dh">Audit demo</h2>
+<div class="banner"><b>Recorded demo.</b> These are the real outputs of the AcousticGhost pipeline (BirdNET 2.4 + Perch 2.0) on three 5-second clips from the public Powdermill soundscape set (BirdSet POW, CC0), computed in advance. The clips were picked to show both verdicts, not as a typical sample. To audit your own recording, run the app from the GitHub repo.</div>
+<div class="tabs" role="tablist" aria-label="Example clips"></div>
+<audio id="player" controls preload="none"></audio>
+<img class="spec" id="spec" alt="Spectrogram of the selected clip">
+<div class="stats" id="stats"></div><div id="cards" aria-live="polite"></div></section>
+
+<section class="glass" aria-labelledby="bh"><h2 id="bh">Does it actually help? A cross-site benchmark</h2>
+<p class="small">Real human-annotated soundscapes (BirdSet POW and HSN), 1,500 random 5 s segments each. Train on one site, test on the other — no target-site labels. Lower is better: false detections kept while still keeping 80% of the true ones.</p>
+<table><thead><tr><th>Test site</th><th>Raw BirdNET</th><th>Per-species thresholds</th><th>AcousticGhost</th><th>Removed vs raw (95% CI)</th></tr></thead><tbody>
+<tr><td>HSN (train POW)</td><td>520</td><td>513</td><td class="hl">322</td><td>37% (18–51%)</td></tr>
+<tr><td>POW (train HSN)</td><td>401</td><td>401</td><td class="hl">308</td><td>23% (14–32%)</td></tr></tbody></table>
+<p class="small"><b>Limits:</b> two sites, preliminary. A bigger model and extra features (location prior, hour of day, spectral features) did not help across sites. Perch alone is weaker than BirdNET; the gain comes from combining them. Not for conservation or regulatory decisions without expert review.</p></section>
+
+<section class="glass" aria-labelledby="hh"><h2 id="hh">How it works</h2><div class="how">
+<div><b>1 · Detect</b><p class="small">BirdNET 2.4 proposes species per 5 s bin (confidence ≥ 0.05).</p></div>
+<div><b>2 · Cross-check</b><p class="small">Perch 2.0 independently scores the same species in the same bin.</p></div>
+<div><b>3 · Decide</b><p class="small">A two-feature logistic model scores agreement: KEEP, QUARANTINE, or RESCUED — with a reason code.</p></div></div></section>
+
+<footer>Models: BirdNET 2.4 (Cornell Lab of Ornithology / Chemnitz University of Technology) and Perch 2.0 (Google DeepMind). Data: BirdSet (Rauch et al.). 3D scene: original procedural Three.js code. Code: MIT — <a href="https://github.com/jinnat55/acousticghost">github.com/jinnat55/acousticghost</a>.</footer>
+</main>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct=v=>Math.round(v*100)+"%",mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+fetch("data.json").then(r=>r.json()).then(D=>{
+  const tabs=document.querySelector(".tabs");
+  D.forEach((e,i)=>{const b=document.createElement("button");b.className="tab";b.role="tab";b.textContent="Example "+e.id;b.onclick=()=>show(i);tabs.append(b)});
+  function show(i){const e=D[i];[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+    document.getElementById("player").src=e.audio;document.getElementById("spec").src=e.spec;
+    const k=e.rows.filter(r=>r.verdict==="KEEP").length,q=e.rows.length-k,sp=new Set(e.rows.map(r=>r.species)).size;
+    document.getElementById("stats").innerHTML=`<div class="stat"><b>${e.rows.length}</b><span>detections audited</span></div><div class="stat k"><b>${k}</b><span>kept</span></div><div class="stat q"><b>${q}</b><span>quarantined</span></div><div class="stat"><b>${sp}</b><span>species</span></div>`;
+    const bar=(l,v)=>`<div class="bar">${l} ${pct(v)}<div><i style="width:${v*100}%"></i></div></div>`;
+    document.getElementById("cards").innerHTML=e.rows.map(r=>`<div class="card ${r.verdict==="QUARANTINE"?"q":""}"><div class="t">${mmss(r.start_s)}–${mmss(r.end_s)}</div><div><div class="n">${esc(r.species)} <i>${esc(r.scientific)}</i></div><div class="r">${esc(r.reasons)}</div><div class="bars">${bar("BirdNET",r.birdnet)}${bar("Perch",r.perch)}${bar("Agreement",r.score)}</div></div><div class="badge">${r.verdict}</div></div>`).join("")}
+  show(0)});
+</script>
+<script src="scene.bundle.js"></script>
+</body></html>

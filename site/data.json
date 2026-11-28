@@ -1,0 +1,400 @@
+[
+ {
+  "id": 1,
+  "audio": "ex1.ogg",
+  "spec": "ex1.png",
+  "duration": 5.0,
+  "rows": [
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "American Crow",
+    "scientific": "Corvus brachyrhynchos",
+    "birdnet": 0.999113142490387,
+    "perch": 0.9999340772628784,
+    "score": 0.9993164042483585,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "American Redstart",
+    "scientific": "Setophaga ruticilla",
+    "birdnet": 0.989221453666687,
+    "perch": 0.9999948740005493,
+    "score": 0.9938838496671739,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Black-throated Green Warbler",
+    "scientific": "Setophaga virens",
+    "birdnet": 0.974590003490448,
+    "perch": 0.9999350309371948,
+    "score": 0.9869565887441347,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Red-eyed Vireo",
+    "scientific": "Vireo olivaceus",
+    "birdnet": 0.9364270567893982,
+    "perch": 0.9998418092727661,
+    "score": 0.9643189165136918,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Ovenbird",
+    "scientific": "Seiurus aurocapilla",
+    "birdnet": 0.44456714391708374,
+    "perch": 0.9994452595710754,
+    "score": 0.5553192727543226,
+    "verdict": "KEEP",
+    "reasons": "RESCUED: weak BirdNET lifted by strong Perch"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Black-capped Chickadee",
+    "scientific": "Poecile atricapillus",
+    "birdnet": 0.3830147981643677,
+    "perch": 0.9994717240333557,
+    "score": 0.5049855940236214,
+    "verdict": "KEEP",
+    "reasons": "RESCUED: weak BirdNET lifted by strong Perch"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Eastern Towhee",
+    "scientific": "Pipilo erythrophthalmus",
+    "birdnet": 0.6379352807998657,
+    "perch": 0.992984414100647,
+    "score": 0.4633761952739998,
+    "verdict": "QUARANTINE",
+    "reasons": "PARTIAL: models only partly agree"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Brown-headed Cowbird",
+    "scientific": "Molothrus ater",
+    "birdnet": 0.06610444188117981,
+    "perch": 0.9956707954406738,
+    "score": 0.05949368311046443,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Northern Cardinal",
+    "scientific": "Cardinalis cardinalis",
+    "birdnet": 0.052252307534217834,
+    "perch": 0.9974097609519958,
+    "score": 0.05926405058446516,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Scarlet Tanager",
+    "scientific": "Piranga olivacea",
+    "birdnet": 0.08618298172950745,
+    "perch": 0.9898828864097595,
+    "score": 0.05389342530639524,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Kentucky Warbler",
+    "scientific": "Geothlypis formosa",
+    "birdnet": 0.052573248744010925,
+    "perch": 0.9961252808570862,
+    "score": 0.05081667756855746,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Wood Thrush",
+    "scientific": "Hylocichla mustelina",
+    "birdnet": 0.06802316755056381,
+    "perch": 0.9900984168052673,
+    "score": 0.04390556338018617,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "audio": "ex2.ogg",
+  "spec": "ex2.png",
+  "duration": 5.0,
+  "rows": [
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "American Crow",
+    "scientific": "Corvus brachyrhynchos",
+    "birdnet": 0.9997931122779846,
+    "perch": 0.99837327003479,
+    "score": 0.9993891770759085,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Eastern Towhee",
+    "scientific": "Pipilo erythrophthalmus",
+    "birdnet": 0.9975047707557678,
+    "perch": 0.9999959468841553,
+    "score": 0.9983074310847189,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "American Redstart",
+    "scientific": "Setophaga ruticilla",
+    "birdnet": 0.9695273041725159,
+    "perch": 0.9999619722366333,
+    "score": 0.9846717605776227,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Black-throated Green Warbler",
+    "scientific": "Setophaga virens",
+    "birdnet": 0.9923837780952454,
+    "perch": 0.9964867830276489,
+    "score": 0.9804103174884138,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Northern Flicker",
+    "scientific": "Colaptes auratus",
+    "birdnet": 0.9100047945976257,
+    "perch": 0.9999911785125732,
+    "score": 0.9592386466025722,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Red-eyed Vireo",
+    "scientific": "Vireo olivaceus",
+    "birdnet": 0.6393005847930908,
+    "perch": 0.9977037310600281,
+    "score": 0.5807533347646605,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Scarlet Tanager",
+    "scientific": "Piranga olivacea",
+    "birdnet": 0.2584998607635498,
+    "perch": 0.998785674571991,
+    "score": 0.30307034390133775,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Kentucky Warbler",
+    "scientific": "Geothlypis formosa",
+    "birdnet": 0.1617351621389389,
+    "perch": 0.9977858066558838,
+    "score": 0.1677362621200138,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Blue Jay",
+    "scientific": "Cyanocitta cristata",
+    "birdnet": 0.16832450032234192,
+    "perch": 0.992254376411438,
+    "score": 0.1106549430911375,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Northern Cardinal",
+    "scientific": "Cardinalis cardinalis",
+    "birdnet": 0.06857829540967941,
+    "perch": 0.997677743434906,
+    "score": 0.07830392866920116,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Black-capped Chickadee",
+    "scientific": "Poecile atricapillus",
+    "birdnet": 0.18481022119522095,
+    "perch": 0.9756037592887878,
+    "score": 0.07799653799507052,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "audio": "ex3.ogg",
+  "spec": "ex3.png",
+  "duration": 5.0,
+  "rows": [
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Eastern Towhee",
+    "scientific": "Pipilo erythrophthalmus",
+    "birdnet": 0.9990848302841187,
+    "perch": 0.9999884366989136,
+    "score": 0.9992973192816,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "American Crow",
+    "scientific": "Corvus brachyrhynchos",
+    "birdnet": 0.9983545541763306,
+    "perch": 0.999823272228241,
+    "score": 0.9985107100143761,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Blue Jay",
+    "scientific": "Cyanocitta cristata",
+    "birdnet": 0.9639391303062439,
+    "perch": 0.9992071986198425,
+    "score": 0.9587854129549335,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Red-eyed Vireo",
+    "scientific": "Vireo olivaceus",
+    "birdnet": 0.5846096277236938,
+    "perch": 0.9967079162597656,
+    "score": 0.49332406858501826,
+    "verdict": "KEEP",
+    "reasons": "BOTH_AGREE: both models support this species"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Black-throated Green Warbler",
+    "scientific": "Setophaga virens",
+    "birdnet": 0.3185102045536041,
+    "perch": 0.994462788105011,
+    "score": 0.22968843733923103,
+    "verdict": "QUARANTINE",
+    "reasons": "PARTIAL: models only partly agree"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "American Redstart",
+    "scientific": "Setophaga ruticilla",
+    "birdnet": 0.13683123886585236,
+    "perch": 0.9972297549247742,
+    "score": 0.13383142885517943,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Ovenbird",
+    "scientific": "Seiurus aurocapilla",
+    "birdnet": 0.10777053982019424,
+    "perch": 0.9979709982872009,
+    "score": 0.12179163197945692,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Kentucky Warbler",
+    "scientific": "Geothlypis formosa",
+    "birdnet": 0.16987769305706024,
+    "perch": 0.9871143102645874,
+    "score": 0.0920649075862194,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Scarlet Tanager",
+    "scientific": "Piranga olivacea",
+    "birdnet": 0.05315672233700752,
+    "perch": 0.9979811310768127,
+    "score": 0.06631721322720077,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Northern Cardinal",
+    "scientific": "Cardinalis cardinalis",
+    "birdnet": 0.05256019905209541,
+    "perch": 0.997265100479126,
+    "score": 0.05830807858627111,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   },
+   {
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "species": "Black-capped Chickadee",
+    "scientific": "Poecile atricapillus",
+    "birdnet": 0.06828685849905014,
+    "perch": 0.980217695236206,
+    "score": 0.033252732623656064,
+    "verdict": "QUARANTINE",
+    "reasons": "PERCH_ONLY: Perch confident, BirdNET too weak to confirm"
+   }
+  ]
+ }
+]

@@ -1,5 +1,7 @@
 # AcousticGhost
 
+**Live (recorded) demo: https://jinnatara-acousticghost.static.hf.space/** — real pipeline outputs on 3 public clips. To audit your own audio, run `python app.py` (see below).
+
 **Audit bird-sound detections with two independent models, then keep, quarantine or rescue each one — with a reason.**
 
 Passive acoustic monitoring produces millions of automatic bird detections. A single model's confidence score is the
